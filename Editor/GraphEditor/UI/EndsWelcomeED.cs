@@ -9,16 +9,18 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
     {
         #region FIELDS AND PROPERTIES
 
-        private const string VERSION = "2.0.2";
+        private const string VERSION = "2.1.0";
         private const string ASSET_STORE_REVIEW_URL = "https://assetstore.unity.com/packages/slug/390618#reviews";
         private const string STATE_PREFIX = "ALTUSHKA.ENDS.Popups.";
-        private const string PREF_NOTES_DISMISSED_VERSION = STATE_PREFIX + "ReleaseNotesDismissedVersion";
-        private const string PREF_EDITOR_OPENINGS = STATE_PREFIX + "EditorOpenings";
-        private const string PREF_REVIEW_DISMISSED = STATE_PREFIX + "ReviewDismissed";
-        private const string SESSION_EDITOR_INSTANCE = STATE_PREFIX + "EditorInstance";
-        private const string SESSION_NOTES_VERSION = STATE_PREFIX + "ReleaseNotesShownVersion";
-        private const string SESSION_NOTES_PENDING = STATE_PREFIX + "ReleaseNotesPending";
-        private const string SESSION_REVIEW_PENDING = STATE_PREFIX + "ReviewPending";
+        private const string RELEASE_NOTES_PREFIX = STATE_PREFIX + "ReleaseNotes." + VERSION + ".";
+        private const string REVIEW_PREFIX = STATE_PREFIX + "Review." + VERSION + ".";
+        internal const string PREF_NOTES_DISMISSED = RELEASE_NOTES_PREFIX + "Dismissed";
+        internal const string PREF_EDITOR_OPENINGS = REVIEW_PREFIX + "EditorOpenings";
+        internal const string PREF_REVIEW_DISMISSED = REVIEW_PREFIX + "Dismissed";
+        private const string SESSION_EDITOR_INSTANCE = REVIEW_PREFIX + "EditorInstance";
+        private const string SESSION_NOTES_INITIALIZED = RELEASE_NOTES_PREFIX + "Initialized";
+        private const string SESSION_NOTES_PENDING = RELEASE_NOTES_PREFIX + "Pending";
+        private const string SESSION_REVIEW_PENDING = REVIEW_PREFIX + "Pending";
         private const string NOTES_TITLE = "What's new in ENDS";
         private const string REVIEW_TITLE = "Support the developer";
         private const string REVIEW_INTRO = "Thank you for using Easy Node Dialog System.";
@@ -55,6 +57,13 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
         private static readonly Release[] _releases =
         {
             new Release("Version " + VERSION, new[]
+            {
+                new Feature("Quick Preview", "<b>In-Editor Playtesting:</b> With a dialogue open, click <b>Quick Preview</b> to playtest it with unsaved edits, without entering Play Mode. Start from any node, step through the dialogue, or go back to restore the previous preview state.\n\n"
+                    + "<b>Choice and Condition Inspection:</b> See which choices are available, how their conditions were evaluated, and what each choice would change. Force an unavailable choice to test its branch.\n\n"
+                    + "<b>Test Variables and History:</b> Edit test variables independently of game data, save reusable presets, and review or copy the path you took in <b>History</b>.\n\n"
+                    + "<b>Preview Settings:</b> Switch languages, preview sprites and voice clips, and choose a screen preset or custom resolution. Sprite changes appear as you drag the controls.")
+            }),
+            new Release("Version 2.0.2", new[]
             {
                 new Feature("Online screenshots", "Documentation screenshots are now hosted on GitHub."),
                 new Feature("Git installation", "Install ENDS through Unity Package Manager using a Git URL.")
@@ -151,7 +160,7 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
 
                 _titleStyle = new GUIStyle(EditorStyles.boldLabel) { fontSize = TITLE_SIZE, wordWrap = true, margin = new RectOffset(), padding = new RectOffset() };
                 _headingStyle = new GUIStyle(EditorStyles.boldLabel) { fontSize = HEADING_SIZE, wordWrap = true, margin = new RectOffset(), padding = new RectOffset() };
-                _bodyStyle = new GUIStyle(EditorStyles.label) { fontSize = BODY_SIZE, wordWrap = true, margin = new RectOffset(), padding = new RectOffset() };
+                _bodyStyle = new GUIStyle(EditorStyles.label) { fontSize = BODY_SIZE, wordWrap = true, richText = true, margin = new RectOffset(), padding = new RectOffset() };
                 _titleStyle.normal.textColor = _accentColor;
                 _versionStyle = new GUIStyle(_titleStyle) { fontSize = VERSION_HEADING_SIZE };
                 _headingStyle.normal.textColor = Color.Lerp(EditorStyles.boldLabel.normal.textColor, _accentColor, HEADING_ACCENT_BLEND);
@@ -262,7 +271,7 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
             if (GUILayout.Button("Don't show again", _buttonStyle, GUILayout.Height(BUTTON_HEIGHT)))
             {
                 if (_reviewPrompt) EditorPrefs.SetBool(PREF_REVIEW_DISMISSED, true);
-                else EditorPrefs.SetString(PREF_NOTES_DISMISSED_VERSION, VERSION);
+                else EditorPrefs.SetBool(PREF_NOTES_DISMISSED, true);
 
                 Close();
             }
@@ -283,10 +292,10 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
         private static void InitializePopups()
         {
             if (Application.isBatchMode) return;
-            if (SessionState.GetString(SESSION_NOTES_VERSION, "") != VERSION)
+            if (!SessionState.GetBool(SESSION_NOTES_INITIALIZED, false))
             {
-                SessionState.SetString(SESSION_NOTES_VERSION, VERSION);
-                SessionState.SetBool(SESSION_NOTES_PENDING, EditorPrefs.GetString(PREF_NOTES_DISMISSED_VERSION, "") != VERSION);
+                SessionState.SetBool(SESSION_NOTES_INITIALIZED, true);
+                SessionState.SetBool(SESSION_NOTES_PENDING, !EditorPrefs.GetBool(PREF_NOTES_DISMISSED, false));
             }
 
             QueuePendingWindow();
@@ -339,7 +348,7 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
             {
                 SessionState.SetBool(SESSION_NOTES_PENDING, false);
 
-                if (EditorPrefs.GetString(PREF_NOTES_DISMISSED_VERSION, "") != VERSION)
+                if (!EditorPrefs.GetBool(PREF_NOTES_DISMISSED, false))
                 {
                     ShowWelcomeWindow(false);
 
@@ -403,7 +412,7 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
             if (reviewPrompt) SessionState.SetBool(SESSION_REVIEW_PENDING, false);
             else
             {
-                SessionState.SetString(SESSION_NOTES_VERSION, VERSION);
+                SessionState.SetBool(SESSION_NOTES_INITIALIZED, true);
                 SessionState.SetBool(SESSION_NOTES_PENDING, false);
             }
         }

@@ -54,9 +54,9 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
             _viewedScope = null;
         }
 
-        private void DrawDialogWorkspaceTools()
+        private bool DrawDialogWorkspaceTools()
         {
-            if (database == null) return;
+            if (database == null) return false;
 
             GUILayout.FlexibleSpace();
             bool wasEnabled = GUI.enabled;
@@ -64,6 +64,8 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
 
             try
             {
+                bool previewRequested = GUILayout.Button(_previewContent, EditorStyles.toolbarButton, GUILayout.Width(COLLABORATION_BUTTON_WIDTH));
+
                 if (GUILayout.Button(_changesContent, EditorStyles.toolbarButton, GUILayout.Width(COLLABORATION_BUTTON_WIDTH)))
                 {
                     _showChanges = !_showChanges;
@@ -73,6 +75,8 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
                     Repaint();
                     GUIUtility.ExitGUI();
                 }
+
+                return previewRequested;
             }
             finally
             {

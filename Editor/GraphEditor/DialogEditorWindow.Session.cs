@@ -227,6 +227,7 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
 
                 bool finishGesture = _graphGestureActive && (eventType == EventType.MouseUp || eventType == EventType.Ignore || (input && GUIUtility.hotControl == 0 && pressedHeaderWindow < 0 && !isDraggingSelection));
                 bool flush = completed && input && (_graphEditRequested || finishGesture) && (!_graphGestureActive || finishGesture);
+                bool previewChanged = completed && input && _graphEditRequested && !readOnly;
                 _graphDraft = null;
 
                 if (finishGesture) _graphGestureActive = false;
@@ -243,6 +244,8 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
                 }
 
                 RemapGraphSelection(GetSelectedDialog());
+
+                if (previewChanged) PreviewChanged?.Invoke(this);
             }
         }
 

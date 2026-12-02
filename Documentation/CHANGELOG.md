@@ -1,10 +1,20 @@
 # Easy Node Dialogue System - Changelog
 
+## Version 2.1.0
+
+### [Quick Preview]
+
+- **In-Editor Playtesting:** With a dialogue open, click **Quick Preview** to playtest it with unsaved edits, without entering Play Mode. Start from any node, step through the dialogue, or go back to restore the previous preview state.
+- **Choice and Condition Inspection:** See which choices are available, how their conditions were evaluated, and what each choice would change. Force an unavailable choice to test its branch.
+- **Test Variables and History:** Edit test variables independently of game data, save reusable presets, and review or copy the path you took in **History**.
+- **Preview Settings:** Switch languages, preview sprites and voice clips, and choose a screen preset or custom resolution. Sprite changes appear as you drag the controls.
+
 ## Version 2.0.2
 
 ### [Updates]
 
 - **Documentation:** Updated the documentation and moved screenshots to GitHub.
+- **Git installation:** Added installation through Unity Package Manager using a Git URL.
 
 ## Version 2.0.1
 

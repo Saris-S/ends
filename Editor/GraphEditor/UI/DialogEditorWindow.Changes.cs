@@ -337,6 +337,7 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
 
                     if (details)
                     {
+                        GUILayout.Space(CHANGES_ROW_GAP * 2);
                         bool wholeNodeChange = !string.IsNullOrEmpty(nodeType) && (status == "Added" || status == "Removed");
                         if (presentedTree.Items.Count == 0) GUILayout.Label("Only hidden fields changed.", EditorStyles.wordWrappedMiniLabel);
                         else DrawChangesTree(presentedTree, contentWidth - 2 * CHANGES_CARD_PADDING, nodeType, showObjectStatus: !wholeNodeChange);
@@ -361,18 +362,7 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
             _changesFieldValueStyle ??= new GUIStyle(EditorStyles.wordWrappedLabel) { margin = new RectOffset(), padding = new RectOffset() };
             List<EndsMcpJsonED> orderedItems = new List<EndsMcpJsonED>(tree.Items.Count);
             List<EndsMcpJsonED> contentBlocks = new List<EndsMcpJsonED>();
-
-            foreach (EndsMcpJsonED item in tree.Items)
-            {
-                if (headerField != null && item.Get("path").Text.EndsWith("/" + headerField, StringComparison.Ordinal)) continue;
-
-                EndsMcpJsonED contents = item.Get("contents");
-                bool contentBlock = item.Get("container")?.Bool == true || (contents != null && contents.Items.Count > 0);
-
-                if (contentBlock) contentBlocks.Add(item);
-                else orderedItems.Add(item);
-            }
-
+            CollectChangesDisplayItems(tree, orderedItems, contentBlocks, headerField);
             orderedItems.AddRange(contentBlocks);
             float labelWidth = 0;
 
@@ -411,7 +401,7 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
 
                 bool objectChange = status == "Added" || status == "Removed";
                 bool changedRow = container && row && !contentOnly;
-                bool card = container || hasChildren || objectChange;
+                bool card = container || objectChange;
                 float innerWidth = contentWidth;
                 string headerStatus = status;
 
@@ -447,7 +437,7 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
                     else DrawChangesField(new GUIContent(label + ":", tooltip), value, labelWidth, innerWidth);
                 }
 
-                if (hasChildren)
+                if (hasChildren && (container || objectChange))
                 {
                     if (container) DrawChangesTree(children, innerWidth, contentOnly: contentOnly, showObjectStatus: showObjectStatus, headerField: item.Get("headerField")?.Text, ownerStatus: ownerStatus);
                     else
@@ -477,9 +467,36 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
                         EditorGUI.DrawRect(new Rect(objectCard.x, objectCard.y, CHANGES_ACCENT_WIDTH, objectCard.height), accent);
                     }
 
-                    GUILayout.Space(CHANGES_CARD_GAP);
                 }
+
+                if (ReferenceEquals(item, orderedItems[orderedItems.Count - 1])) continue;
+
+                if (card) GUILayout.Space(CHANGES_CARD_GAP);
                 else GUILayout.Space(CHANGES_ROW_GAP);
+            }
+        }
+
+        private static void CollectChangesDisplayItems(EndsMcpJsonED tree, List<EndsMcpJsonED> fields, List<EndsMcpJsonED> blocks, string headerField)
+        {
+            foreach (EndsMcpJsonED item in tree.Items)
+            {
+                if (headerField != null && item.Get("path").Text.EndsWith("/" + headerField, StringComparison.Ordinal)) continue;
+
+                EndsMcpJsonED contents = item.Get("contents");
+                bool contentBlock = item.Get("container")?.Bool == true || (contents != null && contents.Items.Count > 0);
+
+                if (contentBlock)
+                {
+                    blocks.Add(item);
+
+                    continue;
+                }
+
+                fields.Add(item);
+                string status = item.Get("status")?.Text;
+                EndsMcpJsonED children = item.Get("children");
+
+                if (status != "Added" && status != "Removed" && children != null && children.Items.Count > 0) CollectChangesDisplayItems(children, fields, blocks, headerField);
             }
         }
 

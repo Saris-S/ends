@@ -1506,10 +1506,7 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
                                 isDraggingSelection = false;
                                 isEditingDialog = true;
                                 CaptureDialogEditorDirtyBaseline();
-                                var startNode = dialog.nodes.Find(n => n.NodeType == NodeType.Start);
-
-                                if (startNode != null) editorOffset = startNode.Position - new Vector2(DEFAULT_POSITION_XY, DEFAULT_POSITION_XY);
-                                else editorOffset = Vector2.zero;
+                                if (!FocusGraphNode(dialog.dialogName)) editorOffset = Vector2.zero;
                             }
                         }
 
@@ -2158,12 +2155,6 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
                 return;
             }
 
-            if (editorOffset == Vector2.zero)
-            {
-                var startNode = selectedDialog.nodes.Find(n => n.NodeType == NodeType.Start);
-                if (startNode != null) editorOffset = startNode.Position - new Vector2(DEFAULT_POSITION_XY, DEFAULT_POSITION_XY);
-            }
-
             EditorGUILayout.BeginHorizontal(EditorStyles.toolbar, GUILayout.Height(ASSET_ACTION_ROW_HEIGHT));
 
             if (GUILayout.Button(_backContent, EditorStyles.toolbarButton, GUILayout.Width(BUTTON_BACK_WIDTH)))
@@ -2177,11 +2168,7 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
 
             if (GUILayout.Button(_checkConditionsContent, EditorStyles.toolbarButton, GUILayout.Width(BUTTON_VALIDATE_START_CONDITIONS_WIDTH))) ValidateCurrentCategoryStartConditions();
 
-            if (GUILayout.Button(_goToStartContent, EditorStyles.toolbarButton, GUILayout.Width(BUTTON_GO_TO_START_WIDTH)))
-            {
-                var startNode = selectedDialog.nodes.Find(n => n.NodeType == NodeType.Start);
-                if (startNode != null) editorOffset = startNode.Position - new Vector2(DEFAULT_POSITION_XY, DEFAULT_POSITION_XY);
-            }
+            if (GUILayout.Button(_goToStartContent, EditorStyles.toolbarButton, GUILayout.Width(BUTTON_GO_TO_START_WIDTH))) FocusGraphNode(selectedDialogName);
 
             bool saveRequested = GUILayout.Button(_saveContent, EditorStyles.toolbarButton, GUILayout.Width(BUTTON_SAVE_WIDTH));
 
@@ -2201,8 +2188,14 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
                 EditorPrefs.SetInt(PREFS_DIALOG_EDITOR_AUTO_SAVE_MINUTES_KEY, _dialogEditorAutoSaveIntervalMinutes);
             }
 
-            DrawDialogWorkspaceTools();
+            bool previewRequested = DrawDialogWorkspaceTools();
             EditorGUILayout.EndHorizontal();
+
+            if (previewRequested)
+            {
+                EndsDialogPreviewWindowED.ShowPreview(database, selectedDialogName, this);
+                GUIUtility.ExitGUI();
+            }
 
             if (saveRequested)
             {
@@ -2261,6 +2254,13 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
             {
                 editorRect = graphLayoutRect;
                 Repaint();
+            }
+
+            if (e.type == EventType.Repaint && _pendingGraphFocusNode != null)
+            {
+                if (selectedDialog.nodes.Contains(_pendingGraphFocusNode)) CenterGraphNode(_pendingGraphFocusNode);
+
+                _pendingGraphFocusNode = null;
             }
 
             Rect conditionsRect = new Rect(editorRect.x, editorRect.y, CONDITION_NODE_WIDTH, editorRect.height);

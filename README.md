@@ -1,6 +1,6 @@
 # Easy Node Dialogue System with MCP - ENDS
 
-A visual dialogue system for Unity with branching conversations, variables, localization, character presentation, and optional AI-assisted editing through MCP.
+A visual dialogue system for Unity with branching conversations, in-editor playtesting, variables, localization, character presentation, and optional AI-assisted editing through MCP.
 
 [Unity Asset Store](https://assetstore.unity.com/packages/slug/390618) | [Install from Git](#installation) | [Download .unitypackage](https://github.com/Saris-S/ends/releases/latest) | [User manual](Documentation/README.md) | [Changelog](Documentation/CHANGELOG.md)
 
@@ -9,6 +9,7 @@ A visual dialogue system for Unity with branching conversations, variables, loca
 ## Features
 
 - **Branching graphs:** Connect dialogue lines, choices, conditions, and redirects. Validate connections and variable references.
+- **Quick Preview:** Playtest saved or unsaved dialogue in the editor. Start at any node, test variable values, and inspect why a choice is available.
 - **Variables and consequences:** Control branching with bools, ints, floats, and strings. Apply numeric rewards or costs and save runtime values to JSON.
 - **Localization:** Translate dialogue, choices, and speaker names. Import and export dialogue and choice translations through CSV.
 - **Characters and voice:** Configure speaker names, colors, character sprites, emotions, and line voice clips.
@@ -20,6 +21,14 @@ A visual dialogue system for Unity with branching conversations, variables, loca
 Organize character sprites by emotion, set their position and zoom for each line, and preview them together in the editor.
 
 ![Character sprite library, per-line actions, and character preview in ENDS](Documentation~/images/ends-character-presentation.webp)
+
+## Playtest with Quick Preview
+
+Open a dialogue and click **Quick Preview** beside **Changes**. Step through its branches without entering Play Mode, try different variable values, and inspect conditions and predicted consequences. **Back** restores the previous preview state, and **History** shows the path you took. The preview uses its own test state, so you can try an unavailable choice and see where it leads.
+
+![Quick Preview with dialogue choices, condition results and test variables](Documentation~/images/Fig-38-Quick-Preview.png)
+
+See the [Quick Preview guide](Documentation/README.md#quick-preview) for controls, variable presets and screen settings.
 
 ## Requirements
 

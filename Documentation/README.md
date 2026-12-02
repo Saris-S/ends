@@ -11,6 +11,7 @@ Easy Node Dialog System is a node-based dialog tool for Unity. Author branching 
 | Task | Where to start |
 |---|---|
 | Write branching conversations | [Graph controls](#5-graph-canvas-controls) and [node types](#6-node-types) |
+| Playtest a dialog without entering Play Mode | [Quick Preview](#quick-preview) |
 | Let an AI client inspect and edit dialogs | [Connecting an MCP client](#connecting-an-mcp-client) |
 | Review pending edits before saving | [Changes panel](#changes-panel) |
 | Identify AI edits in the graph | [AI edit highlighting](#ai-edit-highlighting) |
@@ -60,6 +61,7 @@ The empty scripts in `Editor/PackageUpgrade/Legacy` are intentional compatibilit
 **Where to start:**
 
 - **Write dialogs** → Part I (start at section 2).
+- **Test a branch while editing** → [Quick Preview](#quick-preview).
 - **Play dialogs in a scene** → Part II (section 12), then samples in Part III if needed.
 - **Replace the standard UI** → section 12 only.
 
@@ -122,7 +124,9 @@ Several clients can work on different dialogs. **Exclusive editing** prevents tw
 - **Start / Stop / Restart:** control the local server. Stop disables automatic startup and cancels queued requests that have not started. Clients may need to reconnect after Restart.
 - **Clients:** expand to see **Open sessions** and **Closed sessions**. Cards show the client, request activity and last activity time. Hover for connection details. **x** and **Clear closed** remove closed records. An Open record means a server session exists. The application may no longer be online.
 
-![Fig. 33: MCP connection settings and client activity](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-33-MCP-Connection.png)
+![Fig. 3: MCP connection settings and client activity](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-33-MCP-Connection.png)
+
+*Fig. 3: MCP connection settings and client activity*
 
 #### Collaborative editing
 
@@ -183,9 +187,9 @@ Adding, renaming or deleting updates working editor data. The row's **Save** con
 
 Category names are used by **DialogActivator** as initiators. Redirect nodes filter target dialogs by category.
 
-![Fig. 12: Manage Categories Popup](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-12-Manage-Categories.png)
+![Fig. 4: Manage Categories Popup](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-12-Manage-Categories.png)
 
-*Fig. 12: Manage Categories Popup*
+*Fig. 4: Manage Categories Popup*
 
 ### Manage languages
 
@@ -206,9 +210,9 @@ If dialog or name-color texts use a language code that is **not** in **Existing 
 - **Add:** adds the code to Available languages so the texts appear in the editor and runtime lookup.
 - **Delete texts:** removes those text entries from dialogs and name colors. The language list is unchanged.
 
-![Fig. 13: Manage Languages Popup](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-13-Manage-Languages.png)
+![Fig. 5: Manage Languages Popup](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-13-Manage-Languages.png)
 
-*Fig. 13: Manage Languages Popup*
+*Fig. 5: Manage Languages Popup*
 
 ### Import / Export
 
@@ -220,9 +224,9 @@ Opens the localization import/export popup (CSV).
 
 CSV layout, Key format, and import rules are in section 16.
 
-![Fig. 14: Import / Export Popup](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-14-Import-Export.png)
+![Fig. 6: Import / Export Popup](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-14-Import-Export.png)
 
-*Fig. 14: Import / Export Popup*
+*Fig. 6: Import / Export Popup*
 
 ### Check conditions
 
@@ -241,9 +245,9 @@ Opens editor settings for the current Dialog Database.
 
 Line node authoring and runtime playback are in section 17.
 
-![Fig. 15: Settings Popup](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-15-Settings.png)
+![Fig. 7: Settings Popup](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-15-Settings.png)
 
-*Fig. 15: Settings Popup*
+*Fig. 7: Settings Popup*
 
 Save logs identify the database, the triggering action, the saved area and whether a graph is open. For examples and the persistence rules, see [section 19](#19-editor-save-and-discard-behavior).
 
@@ -261,9 +265,9 @@ Each row in the list:
 - **Move to/[category]:** changes dialog category/initiator.
 - **Delete:** deletes the dialog and marks redirect references as missing.
 
-![Fig. 16: Dialog Context Menu](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-16-Dialog-Context-Menu.png)
+![Fig. 8: Dialog Context Menu](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-16-Dialog-Context-Menu.png)
 
-*Fig. 16: Dialog Context Menu*
+*Fig. 8: Dialog Context Menu*
 
 ---
 
@@ -277,8 +281,9 @@ When a dialog is open, the graph toolbar appears above the canvas.
 - **Show conditions:** opens/closes the start condition side panel.
 - **Check integrity:** finds broken node links and offers fixes.
 - **Check conditions:** validates start condition overlaps in the current category.
-- **Go to start:** centers the canvas on the Start node.
+- **Go to start:** centers the Start node's header in the visible canvas.
 - **Save:** saves the current dialog. Other dialogs and shared data remain pending unless selected through **Changes**.
+- **Quick Preview:** opens an Editor-only preview of the current working dialog, including unsaved content. The button is beside **Changes**.
 - **Changes:** opens the right-side panel for reviewing unsaved differences, selecting areas, saving or discarding, and viewing recent activity. The graph canvas keeps its size.
 - **Auto and interval:** enable auto-save and choose its interval in minutes. Auto-save applies to the current dialog.
 - **+ Add line:** creates a Line node.
@@ -287,13 +292,41 @@ When a dialog is open, the graph toolbar appears above the canvas.
 - **+ Add Redirect:** creates a Redirect node.
 - **Initiator popup:** assigns the current dialog to a category/initiator.
 
-![Fig. 17: Graph Toolbar](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-17-Graph-Toolbar.png)
+![Fig. 9: Graph Toolbar](../Documentation~/images/Fig-17-Graph-Toolbar.png)
 
-*Fig. 17: Graph Toolbar*
+*Fig. 9: Graph Toolbar*
 
 ---
 
 ## 5. Graph canvas controls
+
+### Quick Preview
+
+Click **Quick Preview** beside **Changes** in an open dialog. No Play Mode or scene setup is required. The preview uses a temporary database snapshot and independent variable values. It never writes to the source database, runtime `G` values, save files or gameplay events.
+
+![Fig. 10: Quick Preview showing options, condition results, a consequence and test variables](../Documentation~/images/Fig-38-Quick-Preview.png)
+
+*Fig. 10: Quick Preview on a choice node*
+
+- **Dialog and Start selectors:** search inside each selector. Nodes can be found by ID, type or line text. Starting in the middle uses the initial test state, preceding nodes are not executed.
+- **Step:** executes one node, including a condition or Redirect.
+- **Next / screen click:** advances through automatic nodes to the next line or choice. With typewriter text enabled, the first screen click reveals the remaining text.
+- **Back:** restores the previous action, including variables, sprites and the journal. Up to 512 checkpoints are retained.
+- **Restart:** restores the captured initial values and the selected starting node.
+- **Technical overlay:** use the eye icon in the upper-left corner to show or hide it. Click a block title to collapse its details. The panel can grow to half the preview screen's width and scrolls when the content exceeds the screen height. Use the arrow beside the eye to center the current node's header in the source graph. The graph's **Go to start** and the **History** tab can also navigate to node headers.
+- **Language:** changes the displayed translation within the snapshot.
+- **Playback:** groups the Instant text, Animate sprites and Voice settings. Text is instant by default, sprite transitions and voice playback are optional. In the technical overlay, the lightning indicator shows whether the current line would advance automatically in the game, the preview still waits for inspection.
+- **Screen resolution:** use the menu beside **Playback** to choose a preset, including 2560 × 1440 and 3840 × 2160 at 16:9, or select **Custom**. Enter a width and height, then press Enter or leave the field to apply the value. **Swap dimensions** exchanges the width and height. **Fit window** sizes the window around the preview within the available desktop space. Drag the divider to resize the inspector separately.
+
+The **technical overlay** shows which branch the current values lead to, whether each option is available and what its consequences would change. Evaluated conditions and option availability show **True** or **False**. Conditions can also show **Not checked** when another condition already determined the result, or **Ignored** for missing or unassigned variables. When several active conditions are present, the rule shows whether all must be True (`&&`) or at least one must be True (`||`).
+
+Choice buttons wrap long labels and scroll when the list is too tall. They are centered above the dialogue box with the overlay hidden and move to the right half when it is visible. Unavailable options remain visible for inspection. Select **Force** to try one anyway and record the override in **History**. Automatic cycles, missing links and completion display a stop reason.
+
+**Variables** keeps its heading, reminder, search and **Changed only** toggle button above the scrolling list. Edit current test values and reset individual values to their initial state, conditions react immediately. Expand **Initial state and presets** to restart with database defaults, capture matching current `G` values, or use current values as the new start state. Capturing `G` never modifies it. Named presets are saved in local Editor preferences for this project and database, they are not package files or database content.
+
+**History** shows visited nodes, displayed lines, selected options, branch decisions and variable changes. It supports searching, navigation to source nodes and copying a report. Going Back removes the abandoned future from this journal.
+
+Source graph edits update the preview automatically, including text, portraits, connections and conditions. Sprite parameters update during slider drags, while the graph retains one Undo step for the completed gesture. The current node and compatible test values are retained, consequences are not replayed. Back checkpoints are rebound to the updated graph, removed nodes are skipped. If the current node is deleted, the preview stops and offers navigation through Back or a different starting node.
 
 ### Mouse controls
 
@@ -313,9 +346,9 @@ When a dialog is open, the graph toolbar appears above the canvas.
 - **Disconnect:** removes an existing connection from that port.
 - **Target node names:** connect to another node directly from the menu.
 
-![Fig. 18: Graph Canvas and Ports](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-18-Graph-Canvas-Ports.png)
+![Fig. 11: Graph Canvas and Ports](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-18-Graph-Canvas-Ports.png)
 
-*Fig. 18: Graph Canvas and Ports*
+*Fig. 11: Graph Canvas and Ports*
 
 ### Context node creation menu
 
@@ -325,9 +358,9 @@ When a dialog is open, the graph toolbar appears above the canvas.
 - **Add Condition Node:** creates a Condition node.
 - **Add Redirect Node:** creates a Redirect node.
 
-![Fig. 19: Right Click Node Creation Menu](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-19-Node-Creation-Menu.png)
+![Fig. 12: Right Click Node Creation Menu](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-19-Node-Creation-Menu.png)
 
-*Fig. 19: Right Click Node Creation Menu*
+*Fig. 12: Right Click Node Creation Menu*
 
 ### Node labels and permanent IDs
 
@@ -363,7 +396,9 @@ An added object removed again before saving no longer differs from the saved ver
 
 The current dialog is selected by default when it has unsaved changes. Expand **Other unsaved areas** to include other dialogs or shared catalogs and settings. **Save selected** persists the selected areas. **Discard selected** restores their saved versions after confirmation. Selection applies to areas, not individual field rows. If a dialog uses a newly added variable or another unsaved dependency, select those areas together. See [section 19](#19-editor-save-and-discard-behavior).
 
-![Fig. 34: Nested changes with added, removed and changed blocks](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-34-Changes-Tree.png)
+![Fig. 13: Nested changes with added, removed and changed blocks](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-34-Changes-Tree.png)
+
+*Fig. 13: Nested changes with added, removed and changed blocks*
 
 ### AI edit highlighting
 
@@ -377,7 +412,9 @@ Fields are tracked independently. Manually editing a marked field clears its AI 
 
 These colors describe AI edit state. The green and red markers in **Changes** describe additions and removals, including manual edits.
 
-![Fig. 36: Saved AI edits in green and a pending Zoom edit in yellow](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-36-AI-Edit-Highlights.png)
+![Fig. 14: Saved AI edits in green and a pending Zoom edit in yellow](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-36-AI-Edit-Highlights.png)
+
+*Fig. 14: Saved AI edits in green and a pending Zoom edit in yellow*
 
 ### Graph FPS counter
 
@@ -401,9 +438,9 @@ The entry point of a dialog. A dialog should have one Start node.
 
 If a dialog has no Start node, create one through the canvas context menu. **Add Start Node** is disabled when one already exists.
 
-![Fig. 20: Start Node](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-20-Start-Node.png)
+![Fig. 15: Start Node](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-20-Start-Node.png)
 
-*Fig. 20: Start Node*
+*Fig. 15: Start Node*
 
 ### Line node
 
@@ -420,7 +457,7 @@ Displays dialog text and optional character sprite actions.
 
 - **Name color:** speaker entry from the Names list, providing the display name and color.
 - **Language foldouts:** text and optional speaker display name for each language.
-- **Voice:** optional `AudioClip` per language (ObjectField, scrubber preview in the editor). Hidden when voice clips are disabled in Settings (section 3, Fig. 15). See section 17.
+- **Voice:** optional `AudioClip` per language (ObjectField, scrubber preview in the editor). Hidden when voice clips are disabled in Settings (section 3, Fig. 7). See section 17.
 - **Character actions:** show/hide character sprites, set emotion, position, and zoom.
 
 #### Character action buttons
@@ -432,13 +469,13 @@ Displays dialog text and optional character sprite actions.
 
 The preview uses the selected sprite's own region, including sprites sliced from a shared texture. Character position and zoom are applied in the preview. **Show solo** displays only the selected sprite. **Show all** displays the sprites on the same Line node together.
 
-![Fig. 21: Line Node](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-21-Line-Node.png)
+![Fig. 16: Line Node](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-21-Line-Node.png)
 
-*Fig. 21: Line Node*
+*Fig. 16: Line Node*
 
-![Fig. 22: Sprite Preview Window](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-22-Sprite-Preview.png)
+![Fig. 17: Sprite Preview Window](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-22-Sprite-Preview.png)
 
-*Fig. 22: Sprite Preview Window*
+*Fig. 17: Sprite Preview Window*
 
 ### Choice node
 
@@ -478,9 +515,9 @@ For a reward, add a consequence for `gold`, choose `+=`, and enter the reward am
 
 Consequences run in list order when the player selects the option, using the current runtime values. If multiple consequences affect the same variable, each reads the result left by the previous one. **Bool** and **String** consequences use assignment. Existing consequences keep `=` by default.
 
-![Fig. 23: Choice Node](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-23-Choice-Node.png)
+![Fig. 18: Choice Node](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-23-Choice-Node.png)
 
-*Fig. 23: Choice Node*
+*Fig. 18: Choice Node*
 
 ### Condition node
 
@@ -508,9 +545,9 @@ Branches the dialog based on variable conditions.
 
 Int and Float support all listed operators. Bool and String support Equals and NotEquals. String values are useful for named states such as `quest_stage = "reward_ready"`, and can be assigned by option consequences or game code.
 
-![Fig. 24: Condition Node](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-24-Condition-Node.png)
+![Fig. 19: Condition Node](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-24-Condition-Node.png)
 
-*Fig. 24: Condition Node*
+*Fig. 19: Condition Node*
 
 ### Redirect node
 
@@ -531,9 +568,9 @@ Redirects playback to another dialog.
 - An explicitly cleared target stays empty and is displayed as **(not selected)**. A category without eligible targets displays **(no redirect targets)**.
 - Deleting a target dialog marks its reference as missing. Recheck redirects after moving targets to another category or changing their eligibility.
 
-![Fig. 25: Redirect Node](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-25-Redirect-Node.png)
+![Fig. 20: Redirect Node](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-25-Redirect-Node.png)
 
-*Fig. 25: Redirect Node*
+*Fig. 20: Redirect Node*
 
 ---
 
@@ -560,9 +597,9 @@ This panel defines when a dialog is eligible for a category/initiator. At runtim
 - **Expected value**
 - **Missing reference warning** if a variable was removed.
 
-![Fig. 26: Start Conditions Panel](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-26-Start-Conditions-Panel.png)
+![Fig. 21: Start Conditions Panel](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-26-Start-Conditions-Panel.png)
 
-*Fig. 26: Start Conditions Panel*
+*Fig. 21: Start Conditions Panel*
 
 ---
 
@@ -616,9 +653,9 @@ This section controls speaker display names and text colors.
 
 Deleting a name marks references as missing in dialogs instead of silently breaking them.
 
-![Fig. 29: Names Subtab](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-29-Names-Subtab.png)
+![Fig. 22: Names Subtab](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-29-Names-Subtab.png)
 
-*Fig. 29: Names Subtab*
+*Fig. 22: Names Subtab*
 
 ---
 
@@ -644,9 +681,9 @@ This section edits character sprite groups stored in the Dialog Database and use
 - **Character:** named group.
 - **Sprite/emotion:** named sprite inside a character group.
 
-![Fig. 30: Character Sprites Tab](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-30-Character-Sprites-Tab.png)
+![Fig. 23: Character Sprites Tab](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-30-Character-Sprites-Tab.png)
 
-*Fig. 30: Character Sprites Tab*
+*Fig. 23: Character Sprites Tab*
 
 ### Runtime usage
 
@@ -683,9 +720,9 @@ The variable system has two layers:
 - **Current / Save:** edit and apply a value in runtime memory (`G`). Use **Save Current to save.json** to write it to disk.
 - **x:** delete a variable and mark references as missing.
 
-![Fig. 31: Variables Tab](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-31-Variables-Tab.png)
+![Fig. 24: Variables Tab](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-31-Variables-Tab.png)
 
-*Fig. 31: Variables Tab*
+*Fig. 24: Variables Tab*
 
 ---
 
@@ -732,9 +769,9 @@ Subscribe to presentation events such as `LineReady` and `ChoicesReady`, session
 
 To pause gameplay during a conversation, subscribe to `GameplayFreezeRequested` in your game code. The RPG sample demonstrates this in **DialogRunnerToGameplayBridge**.
 
-![Fig. 3: DialogRunner Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-03-DialogRunner-Inspector.png)
+![Fig. 25: DialogRunner Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-03-DialogRunner-Inspector.png)
 
-*Fig. 3: DialogRunner Inspector*
+*Fig. 25: DialogRunner Inspector*
 
 ### Customizing the default UI
 
@@ -756,9 +793,9 @@ For additional messages, use `ShowTextBarMessage` on the idle text bar or `ShowD
 
 Start playback through the Runner or an activator. Use **DialogCharacterPortraitPresenter** to display character sprites.
 
-![Fig. 4: DialogWindow Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-04-DialogWindow-Inspector.png)
+![Fig. 26: DialogWindow Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-04-DialogWindow-Inspector.png)
 
-*Fig. 4: DialogWindow Inspector*
+*Fig. 26: DialogWindow Inspector*
 
 ### DialogCharacterPortraitPresenter (optional)
 
@@ -766,31 +803,31 @@ This component reads sprite actions from `LineReady.CharacterActions` and clears
 
 Assign **Characters Container** and a slot prefab containing **DialogCharacterPortraitSlotUI**. Missing sprites produce a warning while dialog playback continues.
 
-![Fig. 32: DialogCharacterPortraitPresenter Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-32-DialogCharacterPortraitPresenter-Inspector.png)
+![Fig. 27: DialogCharacterPortraitPresenter Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-32-DialogCharacterPortraitPresenter-Inspector.png)
 
-*Fig. 32: DialogCharacterPortraitPresenter Inspector*
+*Fig. 27: DialogCharacterPortraitPresenter Inspector*
 
 The remaining component inspectors are shown below. **DialogLegacyInput** has no Inspector settings. Add it for the default continue controls.
 
-![Fig. 5: DialogSave Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-05-DialogSave-Inspector.png)
+![Fig. 28: DialogSave Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-05-DialogSave-Inspector.png)
 
-*Fig. 5: DialogSave Inspector*
+*Fig. 28: DialogSave Inspector*
 
-![Fig. 7: DialogAudioPlayer Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-07-DialogAudioPlayer-Inspector.png)
+![Fig. 29: DialogAudioPlayer Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-07-DialogAudioPlayer-Inspector.png)
 
-*Fig. 7: DialogAudioPlayer Inspector*
+*Fig. 29: DialogAudioPlayer Inspector*
 
-![Fig. 8: DialogDebugger Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-08-DialogDebugger-Inspector.png)
+![Fig. 30: DialogDebugger Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-08-DialogDebugger-Inspector.png)
 
-*Fig. 8: DialogDebugger Inspector*
+*Fig. 30: DialogDebugger Inspector*
 
-![Fig. 9: DialogActivator Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-09-DialogActivator-Inspector.png)
+![Fig. 31: DialogActivator Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-09-DialogActivator-Inspector.png)
 
-*Fig. 9: DialogActivator Inspector*
+*Fig. 31: DialogActivator Inspector*
 
-![Fig. 10: DialogPreferences Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-10-DialogPreferences-Inspector.png)
+![Fig. 32: DialogPreferences Inspector](https://raw.githubusercontent.com/Saris-S/ends/v2.0.2/Documentation~/images/Fig-10-DialogPreferences-Inspector.png)
 
-*Fig. 10: DialogPreferences Inspector*
+*Fig. 32: DialogPreferences Inspector*
 
 ### Replacing the default UI
 
@@ -909,7 +946,7 @@ The RPG sample demonstrates player movement, NPC proximity, interaction prompts 
 
 ## 15. Visual novel sample
 
-The Visual Novel sample uses the Dialog Window prefab, **DialogCharacterPortraitPresenter** (section 12, Fig. 32) and **DialogActivator**. It does not require the RPG NPC scripts. **DialogAudioPlayer** provides optional voice playback.
+The Visual Novel sample uses the Dialog Window prefab, **DialogCharacterPortraitPresenter** (section 12, Fig. 27) and **DialogActivator**. It does not require the RPG NPC scripts. **DialogAudioPlayer** provides optional voice playback.
 
 Start playback with the activator's **Start dialog** button in Play Mode or its `TryStartDialog()` method. From game code, use `DialogRunner.TryStartDialogForInitiator` for category selection. To start a specific dialog, find its entry in `DialogRunner.DialogDatabase.Dialogs` and pass it to `StartDialog(entry)`.
 
@@ -919,7 +956,7 @@ Start playback with the activator's **Start dialog** button in Play Mode or its 
 
 ## 16. Localization CSV import / export
 
-Open from the Dialogs list toolbar: **Import / Export** (section 3, Fig. 14).
+Open from the Dialogs list toolbar: **Import / Export** (section 3, Fig. 6).
 
 Use CSV to send Line and option texts to translators and import their translations back into the database.
 
@@ -996,7 +1033,7 @@ Line nodes can store one optional voice `AudioClip` per language.
 
 ### Enable / disable
 
-In the Dialogs list toolbar, open **Settings (gear)** (section 3, Fig. 15):
+In the Dialogs list toolbar, open **Settings (gear)** (section 3, Fig. 7):
 
 - **Include voice clips:** when enabled (default), each open language foldout on a Line node shows a Voice row.
 - When disabled, the editor asks for confirmation, clears all assigned voice clips in the database, and hides Voice UI.
@@ -1082,7 +1119,7 @@ With **Exclusive editing** enabled, areas owned by another client are read only.
 
 ### Console logs
 
-Enable **Save logs in Console** in **Settings (gear)** (section 3, Fig. 15) for save/discard messages.
+Enable **Save logs in Console** in **Settings (gear)** (section 3, Fig. 7) for save/discard messages.
 
 #### Save log example
 
@@ -1141,4 +1178,4 @@ Graph session: Open
 
 When reporting an issue, include the Unity version, steps to reproduce it, and any relevant Console messages.
 
-**Version:** 2.0.2
+**Version:** 2.1.0

@@ -25,6 +25,7 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
         private bool _showAllNodeSprites;
         private const float REF_WIDTH = 1920f;
         private const float REF_HEIGHT = 1080f;
+        private int _lastPreviewHash;
 
         /// <summary> Opens the selected character action and optionally all sprites on its node. </summary>
         public static void ShowPreview(CharacterActionData actionData, DialogDatabase charDB, IReadOnlyList<CharacterActionData> nodeActions = null, Func<IReadOnlyList<CharacterActionData>> actionSource = null, int actionIndex = -1)
@@ -61,6 +62,19 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
         private void OnEditorUpdate()
         {
             RefreshActionBinding();
+            int hash = 0;
+
+            foreach (CharacterActionData action in _nodeActions ?? Array.Empty<CharacterActionData>())
+            {
+                if (action == null) continue;
+
+                hash = unchecked(hash * 31 + (action.CharacterName, action.EmotionName, action.Action, action.Zoom, action.PosX, action.PosY).GetHashCode());
+            }
+
+            if (_actionRef != null) hash = unchecked(hash * 31 + (_actionRef.CharacterName, _actionRef.EmotionName, _actionRef.Action, _actionRef.Zoom, _actionRef.PosX, _actionRef.PosY).GetHashCode());
+            if (hash == _lastPreviewHash) return;
+
+            _lastPreviewHash = hash;
             Repaint();
         }
 
@@ -139,55 +153,10 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
             EditorGUI.DrawRect(new Rect(screenRect.x, cy, screenRect.width, 1), crossColor);
         }
 
-        private void DrawActionSpriteOnScreen(Rect screenRect, float scale, CharacterActionData action, Sprite sprite)
-        {
-            if (action == null) return;
-
-            Texture2D texture = GetPreviewTexture(sprite, out Rect textureCoordinates);
-
-            if (texture == null) return;
-
-            float spriteNativeW = sprite.rect.width;
-            float spriteNativeH = sprite.rect.height;
-            float spriteAspect = spriteNativeW / spriteNativeH;
-            float rectAspect = REF_WIDTH / REF_HEIGHT;
-            float fitW;
-            float fitH;
-
-            if (spriteAspect > rectAspect)
-            {
-                fitW = REF_WIDTH;
-                fitH = REF_WIDTH / spriteAspect;
-            }
-            else
-            {
-                fitH = REF_HEIGHT;
-                fitW = REF_HEIGHT * spriteAspect;
-            }
-
-            float spriteW = fitW * action.Zoom * scale;
-            float spriteH = fitH * action.Zoom * scale;
-            float centerX = screenRect.x + screenRect.width * 0.5f + action.PosX * scale;
-            float centerY = screenRect.y + screenRect.height * 0.5f - action.PosY * scale;
-            Rect spriteRect = new Rect(centerX - spriteW * 0.5f, centerY - spriteH * 0.5f, spriteW, spriteH);
-            GUI.DrawTextureWithTexCoords(spriteRect, texture, textureCoordinates, true);
-        }
-
         /// <summary> ENDS. Uses the original editor texture and sprite rectangle so atlas packing, trimming and rotation cannot select neighboring atlas sprites. </summary>
         internal static Texture2D GetPreviewTexture(Sprite sprite, out Rect textureCoordinates)
         {
-            textureCoordinates = default;
-
-            if (sprite == null) return null;
-
-            Texture2D texture = UnityEditor.Sprites.SpriteUtility.GetSpriteTexture(sprite, false);
-
-            if (texture == null) return null;
-
-            Rect rectangle = sprite.rect;
-            textureCoordinates = new Rect(rectangle.x / texture.width, rectangle.y / texture.height, rectangle.width / texture.width, rectangle.height / texture.height);
-
-            return texture;
+            return EndsPreviewStageED.GetTexture(sprite, out textureCoordinates);
         }
 
         private void OnGUI()
@@ -266,7 +235,6 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
             float screenY = previewArea.y + (previewArea.height - drawH) * 0.5f;
             Rect screenRect = new Rect(screenX, screenY, drawW, drawH);
             EditorGUI.DrawRect(screenRect, new Color(0.18f, 0.18f, 0.22f));
-            float scale = drawW / REF_WIDTH;
 
             if (showAllMode)
             {
@@ -277,10 +245,10 @@ namespace ALTUSHKA.EasyNodeDialogSystem.Editor
                     if (!IsPreviewableShowAction(action)) continue;
 
                     Sprite sprite = _charDB.GetSprite(action.CharacterName, action.EmotionName);
-                    DrawActionSpriteOnScreen(screenRect, scale, action, sprite);
+                    EndsPreviewStageED.DrawSprite(screenRect, action, sprite);
                 }
             }
-            else DrawActionSpriteOnScreen(screenRect, scale, _actionRef, _cachedSprite);
+            else EndsPreviewStageED.DrawSprite(screenRect, _actionRef, _cachedSprite);
 
             DrawScreenFrame(screenRect);
         }
